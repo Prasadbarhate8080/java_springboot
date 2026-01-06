@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    prasad barhate
+</body>
+<script>
+    (async () => {
+        let response = await fetch("/auth/register",{
+            method:"post",
+            body: JSON.stringify({
+                "name": "Prasad",
+                "email": "prasad3@gmail.com",
+                "password": "123456"  
+            }),
+            headers:{
+                "content-Type":"application/json"
+            }
+        })
+        if(!response.ok)
+        {console.log("faild");}
+        let data = await response.text()
+        console.log(data)
+    })()
+</script>
+</html>
